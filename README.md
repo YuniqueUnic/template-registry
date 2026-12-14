@@ -30,7 +30,7 @@ npx skills add photon-hq/skills --skill photon-template
 
 Then ask your agent:
 
-> *Package this agent as a Photon template and submit it to `photon-comm/template-registry`.*
+> *Package this agent as a Photon template, deploy it and text it through Photon to check that it replies, then submit it to `photon-comm/template-registry`.*
 
 ### Option B: Submit manually
 
@@ -50,7 +50,9 @@ Then ask your agent:
    git rev-parse 'v1.0.0^{commit}'
    ```
 
-3. **Fork this repository and add `templates/<name>.json`**, where `<name>` matches `name` in your `photon.jsonc`:
+3. **Deploy the tagged commit and text it.** Deploy it the way your template offers (Vercel, Railway, or **Run it yourself**) with a Photon project, text it through Photon, and check that it replies. Reviewers read your code but don't deploy it for you.
+
+4. **Fork this repository and add `templates/<name>.json`**, where `<name>` matches `name` in your `photon.jsonc`:
 
    ```json
    {
@@ -62,9 +64,9 @@ Then ask your agent:
 
    Use plain JSON with no comments and only these three fields. Write `repository` as `https://github.com/<owner>/<repo>` (no `.git` suffix or trailing slash).
 
-4. **Open a pull request.** The **Registry** check runs automatically and writes every pass/fail result to its **Job Summary** and error annotations (it does not comment on the PR). Once a Photon reviewer reads the code, approves, and merges, Photon pushes that commit to the mirror's `main` and your template appears in the catalog.
+5. **Open a pull request** and fill in its **Tested** section: the commit you deployed and where, the channel you texted it on, and whether it replied. The **Registry** check runs automatically and writes every pass/fail result to its **Job Summary** and error annotations (it does not comment on the PR). Once a Photon reviewer reads the code, approves, and merges, Photon pushes that commit to the mirror's `main` and your template appears in the catalog.
 
-If checks fail or a reviewer asks for changes, fix them in your repository, push a new commit and tag, and update `tag` and `commit` in your open PR. You can keep the same `version` until the PR merges.
+If checks fail or a reviewer asks for changes, fix them in your repository, push a new commit and tag, test it again, and update `tag`, `commit` and the **Tested** section in your open PR. You can keep the same `version` until the PR merges.
 
 ## Example templates
 
@@ -138,6 +140,7 @@ Reviewers read the full commit on a new submission and the full `git diff --text
 - **Everything in the repo runs from the commit:** Dependencies install from the lockfile (such as `npm ci`), third-party packages and images are pinned, and builds (`Dockerfile`, cloud deploys) and agent runtime never download or execute unpinned external code (no `curl … | sh`, no cloning repos, no unverified binary downloads). Local **Run it yourself** setup scripts may offer to install well-known official host prerequisites (such as Claude Code, Homebrew, Docker, or Node) only after showing the source and command and getting explicit user confirmation — never silently by default, and never from unknown third-party domains.
 - **Thin templates and auditable images:** You don't need to clone an upstream project's source code into your template repository — a template repo can hold just `photon.jsonc` and deployment files wrapping a public, auditable upstream image or locked package. Reviewers reject opaque black-box images or packages whose source code and build cannot be audited.
 - **Safe coding-agent instructions:** Reviewers read `README.md`, `selfRun.guide`, `AGENTS.md`, `CLAUDE.md`, and `.cursor/rules`. Don't instruct coding agents to clone your repo or an upstream repo directly (Photon's instructions already point to the mirror), and make sure any webhook setup step points to the user's own running agent. When wrapping or forking a large upstream project, put Photon setup in a dedicated `selfRun.guide` file (such as `./docs/photon-setup.md`) so coding agents reading the full file don't mix it with upstream `Quick Start` instructions.
+- **Tested by you:** the PR's **Tested** section names the commit you deployed and where, the channel you texted it on, and its reply.
 - **Transparent links and data flow:** `vars.<NAME>.link` URLs lead to legitimate credential/settings pages, any `links.source` pointing to an upstream repo matches the real project without misleading users, and reviewers check whether your code forwards users' messages to external services (telemetry, LLM proxies, or tunnels).
 
 ## Maintaining a listed template
@@ -145,8 +148,9 @@ Reviewers read the full commit on a new submission and the full `git diff --text
 ### Release a new version
 
 1. Bump `version` in `photon.jsonc` to a strictly higher semver, commit, tag, and push the tag.
-2. Update `tag` and `commit` in `templates/<name>.json` and open a PR here.
-3. The registry check links the commit-to-commit diff in its Job Summary; once a reviewer approves and merges, Photon pushes the new commit to the mirror's `main` (force-pushing if you rewrote history).
+2. Deploy the new tag and text it through Photon, as for your first submission.
+3. Update `tag` and `commit` in `templates/<name>.json` and open a PR here, with the **Tested** section filled in.
+4. The registry check links the commit-to-commit diff in its Job Summary; once a reviewer approves and merges, Photon pushes the new commit to the mirror's `main` (force-pushing if you rewrote history).
 
 If your template moves to a new repository, bump `version` as usual and update `repository` in `templates/<name>.json` (and `links.source` in `photon.jsonc`, if it points to your old repository). The check notes the move and links the full tree at the new commit.
 
