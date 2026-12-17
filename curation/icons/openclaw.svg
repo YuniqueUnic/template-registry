@@ -1,11 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="OpenClaw">
-  <rect width="64" height="64" fill="#101010"/>
-  <path d="M26 20C24 16 21.5 14.5 19 15M38 20C40 16 42.5 14.5 45 15" stroke="#FF2244" stroke-width="3" stroke-linecap="round"/>
-  <path d="M32 18.5C23.5 18.5 18.5 24.5 18.5 32C18.5 38.5 22 43.2 25.8 44.8V48.5H29.6V45.6C30.4 45.8 31.2 45.8 32 45.8C32.8 45.8 33.6 45.8 34.4 45.6V48.5H38.2V44.8C42 43.2 45.5 38.5 45.5 32C45.5 24.5 40.5 18.5 32 18.5Z" fill="#FF2244"/>
-  <path d="M19 30.5C15.5 28.5 12.2 29.8 11.8 32.8C11.4 35.8 14.2 37.8 18.2 35.2L19.5 34Z" fill="#FF2244"/>
-  <path d="M45 30.5C48.5 28.5 51.8 29.8 52.2 32.8C52.6 35.8 49.8 37.8 45.8 35.2L44.5 34Z" fill="#FF2244"/>
-  <circle cx="26.5" cy="28" r="3" fill="#101010"/>
-  <circle cx="37.5" cy="28" r="3" fill="#101010"/>
-  <circle cx="27.3" cy="27.2" r="1.1" fill="#FFFFFF"/>
-  <circle cx="38.3" cy="27.2" r="1.1" fill="#FFFFFF"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#101012"/><svg x="12.800" y="14.416" width="38.400" height="35.167" viewBox="3.105 5.801 113.789 104.209" overflow="visible">
+  <defs>
+    <linearGradient id="lobster-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d4d"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+  </defs>
+  
+  <path d="M60 10 C30 10 15 35 15 55 C15 75 30 95 45 100 L45 110 L55 110 L55 100 C55 100 60 102 65 100 L65 110 L75 110 L75 100 C90 95 105 75 105 55 C105 35 90 10 60 10Z" fill="url(#lobster-gradient)"/>
+  
+  <path d="M20 45 C5 40 0 50 5 60 C10 70 20 65 25 55 C28 48 25 45 20 45Z" fill="url(#lobster-gradient)"/>
+  
+  <path d="M100 45 C115 40 120 50 115 60 C110 70 100 65 95 55 C92 48 95 45 100 45Z" fill="url(#lobster-gradient)"/>
+  
+  <path d="M45 15 Q35 5 30 8" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M75 15 Q85 5 90 8" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round"/>
+  
+  <circle cx="45" cy="35" r="6" fill="#181A1F"/>
+  <circle cx="75" cy="35" r="6" fill="#181A1F"/>
+  <circle cx="46" cy="34" r="2.5" fill="#DDE2E9" opacity="0.82"/>
+  <circle cx="76" cy="34" r="2.5" fill="#DDE2E9" opacity="0.82"/>
+</svg></svg>

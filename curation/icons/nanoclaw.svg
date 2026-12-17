@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="NanoClaw">
-  <rect width="64" height="64" fill="#101010"/>
-  <polygon points="32,13.5 48,22.8 48,41.3 32,50.5 16,41.3 16,22.8" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round"/>
-  <path d="M16 22.8L23.5 27.1M48 22.8L40.5 27.1M32 50.5V41.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
-  <polygon points="32,24.6 38.4,28.3 38.4,35.7 32,39.4 25.6,35.7 25.6,28.3" fill="#4A9BCE"/>
-</svg>

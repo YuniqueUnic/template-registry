@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="Faraway">
-  <rect width="64" height="64" fill="#101010"/>
-  <circle cx="21" cy="22" r="4" fill="#FFAB2A"/>
-  <rect x="29" y="16" width="20" height="14" rx="2.5" fill="#FFFFFF"/>
-  <path d="M31 18.5L39 24.5L47 18.5" stroke="#101010" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M14 45L24.5 30.5L32.5 39L39 32L50 45C49.5 46.2 48.5 47 47 47H17C15.5 47 14.5 46.2 14 45Z" fill="#36B35B"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Faraway">
+  <rect width="512" height="512" fill="#f4e6cc"/>
+  <circle cx="368" cy="148" r="44" fill="#f2b45c"/>
+  <path d="M64 384 L176 248 L240 320 L304 232 L448 384 Z" fill="#7fa58a"/>
+  <path d="M64 384 L176 248 L208 286 L150 384 Z" fill="#5f8a6d"/>
+  <rect x="64" y="384" width="384" height="40" fill="#5f8a6d"/>
+  <path d="M120 420 C 180 360, 250 420, 300 352 S 360 280, 392 236" fill="none" stroke="#3b3a5a" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 26"/>
+  <g transform="translate(330 176) rotate(-12)">
+    <rect width="104" height="72" rx="10" fill="#fffaf0" stroke="#3b3a5a" stroke-width="8"/>
+    <path d="M8 10 L52 44 L96 10" fill="none" stroke="#3b3a5a" stroke-width="8" stroke-linejoin="round"/>
+  </g>
 </svg>
