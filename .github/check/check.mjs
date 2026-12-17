@@ -4,12 +4,12 @@
 // can trust to run what the commit holds, or the digest-pinned image it names
 // for the reviewer to vet.
 //
+// Changes under curation/ also check the catalog against the pull request head.
 // It reads the pull request and the author's repository only as data, through
 // GitHub's API and git ls-remote, and never runs code from either.
 
 import { execFile } from "node:child_process";
-import { randomUUID } from "node:crypto";
-import { appendFileSync, existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { posix } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -18,6 +18,7 @@ import templatePackage from "@photon-ai/template/package.json" with {
   type: "json",
 };
 import { parse } from "jsonc-parser";
+import { contents, github, pullRequestFiles, treeAt, writeSummary } from "./github.mjs";
 
 const run = promisify(execFile);
 
@@ -67,32 +68,6 @@ const pass = (text) => ({ ok: true, text });
 const fail = (text) => ({ ok: false, text });
 const note = (text) => ({ ok: null, text });
 
-const github = async (path, accept = "application/vnd.github+json") => {
-  const token = process.env.GITHUB_TOKEN;
-  const response = await fetch(`https://api.github.com${path}`, {
-    headers: {
-      Accept: accept,
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      "User-Agent": "photon-template-registry",
-      "X-GitHub-Api-Version": "2022-11-28",
-    },
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (response.status === 404) {
-    return null;
-  }
-  if (!response.ok) {
-    throw new Error(`GitHub answered ${response.status} for ${path}`);
-  }
-  return accept.endsWith(".raw") ? response.text() : response.json();
-};
-
-const contents = (repository, path, ref) =>
-  github(
-    `/repos/${repository}/contents/${path.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(ref)}`,
-    "application/vnd.github.raw"
-  );
-
 /** The commit a tag points to, or null when the repository has no such tag. */
 const tagCommit = async (repository, tag) => {
   const ref = `refs/tags/${tag}`;
@@ -117,26 +92,6 @@ const tagCommit = async (repository, tag) => {
   );
   // An annotated tag points to a tag object; ^{} is the commit under it.
   return refs.get(`${ref}^{}`) ?? refs.get(ref) ?? null;
-};
-
-/** Every file and directory at a commit, or null when GitHub can't list them all. */
-const treeAt = async (repository, commit) => {
-  const tree = await github(
-    `/repos/${repository}/git/trees/${commit}?recursive=1`
-  );
-  if (!tree || tree.truncated) {
-    return null;
-  }
-  const files = new Set();
-  const directories = new Set();
-  for (const item of tree.tree) {
-    if (item.type === "blob") {
-      files.add(item.path);
-    } else if (item.type === "tree") {
-      directories.add(item.path);
-    }
-  }
-  return { directories, files };
 };
 
 /** A path photon.jsonc gives, such as "./apps/web", as a path from the root. */
@@ -741,25 +696,6 @@ export const checkEntry = async ({
   return { results, review };
 };
 
-const pullRequestFiles = async (repository, number) => {
-  const files = [];
-  for (let page = 1; ; page += 1) {
-    const batch = await github(
-      `/repos/${repository}/pulls/${number}/files?per_page=100&page=${page}`
-    );
-    files.push(...batch);
-    if (batch.length < 100) {
-      return files;
-    }
-  }
-};
-
-/** GitHub's workflow commands escape these in a message and a property. */
-const escapeData = (value) =>
-  value.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
-const escapeProperty = (value) =>
-  escapeData(value).replace(/:/g, "%3A").replace(/,/g, "%2C");
-
 const main = async () => {
   const repository = process.env.GITHUB_REPOSITORY;
   const head = process.env.HEAD_SHA;
@@ -768,9 +704,24 @@ const main = async () => {
   const reports = [];
   const outside = [];
   const named = [];
+  const changes = files.filter(
+    ({ filename, previous_filename }) =>
+      filename.startsWith("curation/") || previous_filename?.startsWith("curation/")
+  );
+  if (changes.length > 0) {
+    const path = "curation/catalog.json";
+    try {
+      const { checkCuration } = await import("./curation.mjs");
+      await checkCuration({ repository, head, changes });
+      reports.push({ path, results: [pass("The catalog, template names and icons are valid.")] });
+    } catch (error) {
+      reports.push({ path, results: [fail(error.message)] });
+    }
+  }
   let history;
   for (const file of files) {
     const path = file.filename;
+    if (path.startsWith("curation/")) continue;
     if (!path.startsWith("templates/")) {
       outside.push(path);
       continue;
@@ -829,44 +780,7 @@ const main = async () => {
     }
   }
 
-  const lines = ["# Registry check", ""];
-  if (outside.length > 0) {
-    lines.push(
-      `This pull request also changes files outside templates/: ${outside.map((path) => `\`${path}\``).join(", ")}.`,
-      ""
-    );
-  }
-  if (reports.length === 0) {
-    lines.push("No file under templates/ changes.");
-  }
-  let failed = false;
-  for (const { path, results, review } of reports) {
-    lines.push(`## ${path}`, "");
-    for (const { ok, text } of results) {
-      lines.push(`- ${ok === true ? "✅" : ok === false ? "❌" : "ℹ️"} ${text}`);
-      if (ok === false) {
-        failed = true;
-        console.log(
-          `::error file=${escapeProperty(path)},title=Registry check::${escapeData(text)}`
-        );
-      }
-    }
-    if (review) {
-      lines.push("", `Review the code: ${review}`);
-    }
-    lines.push("");
-  }
-  const summary = lines.join("\n");
-  // The summary quotes the author's files, so GitHub mustn't read a line of it
-  // as a workflow command.
-  const stop = randomUUID();
-  console.log(`::stop-commands::${stop}\n${summary}\n::${stop}::`);
-  if (process.env.GITHUB_STEP_SUMMARY) {
-    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${summary}\n`);
-  }
-  if (failed) {
-    process.exitCode = 1;
-  }
+  writeSummary({ outside, reports });
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
