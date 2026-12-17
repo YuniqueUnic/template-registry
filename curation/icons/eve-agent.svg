@@ -1,4 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="Vercel Eve Agent">
-  <rect width="64" height="64" fill="#101010"/>
-  <path d="M12 23.5H28.5V26.5H12V23.5ZM12 30.5H22.5V33.5H12V30.5ZM12 37.5H22.5V40.5H12V37.5ZM31 40.5L41.5 23.5H52V26.5H43.2L34.5 40.5H31ZM41.5 30.5H52V33.5H41.5V30.5ZM41.5 37.5H52V40.5H41.5V37.5Z" fill="#FFFFFF"/>
+  <rect width="64" height="64" fill="#050505"/>
+  <rect x="9" y="22" width="17.5" height="4" fill="#FFFFFF"/>
+  <rect x="9" y="30" width="12" height="4" fill="#FFFFFF"/>
+  <rect x="9" y="38" width="12" height="4" fill="#FFFFFF"/>
+  <path d="M38.5 22H55V26H41.1L31.5 42H26.5L38.5 22Z" fill="#FFFFFF"/>
+  <rect x="43" y="30" width="12" height="4" fill="#FFFFFF"/>
+  <rect x="43" y="38" width="12" height="4" fill="#FFFFFF"/>
 </svg>

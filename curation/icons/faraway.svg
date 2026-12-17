@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="Faraway">
-  <rect width="64" height="64" fill="#101010"/>
-  <circle cx="21" cy="22" r="4" fill="#FFAB2A"/>
-  <rect x="29" y="16" width="20" height="14" rx="2.5" fill="#FFFFFF"/>
-  <path d="M31 18.5L39 24.5L47 18.5" stroke="#101010" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M14 45L24.5 30.5L32.5 39L39 32L50 45C49.5 46.2 48.5 47 47 47H17C15.5 47 14.5 46.2 14 45Z" fill="#36B35B"/>
+  <rect width="64" height="64" fill="#5F8A6D"/>
+  <rect x="12" y="18" width="40" height="28" rx="4" fill="#F4E6CC"/>
+  <path d="M12 22L32 34.5L52 22V27L32 39.5L12 27V22Z" fill="#5F8A6D"/>
+  <circle cx="32" cy="35" r="5" fill="#F2B45C"/>
 </svg>
