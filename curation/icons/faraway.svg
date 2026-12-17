@@ -1,12 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Faraway">
-  <rect width="512" height="512" fill="#f4e6cc"/>
-  <circle cx="368" cy="148" r="44" fill="#f2b45c"/>
-  <path d="M64 384 L176 248 L240 320 L304 232 L448 384 Z" fill="#7fa58a"/>
-  <path d="M64 384 L176 248 L208 286 L150 384 Z" fill="#5f8a6d"/>
-  <rect x="64" y="384" width="384" height="40" fill="#5f8a6d"/>
-  <path d="M120 420 C 180 360, 250 420, 300 352 S 360 280, 392 236" fill="none" stroke="#3b3a5a" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 26"/>
-  <g transform="translate(330 176) rotate(-12)">
-    <rect width="104" height="72" rx="10" fill="#fffaf0" stroke="#3b3a5a" stroke-width="8"/>
-    <path d="M8 10 L52 44 L96 10" fill="none" stroke="#3b3a5a" stroke-width="8" stroke-linejoin="round"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="Faraway">
+  <rect width="64" height="64" fill="#5F8A6D"/>
+  <rect x="12" y="18" width="40" height="28" rx="4" fill="#F4E6CC"/>
+  <path d="M12 22L32 34.5L52 22V27L32 39.5L12 27V22Z" fill="#5F8A6D"/>
+  <circle cx="32" cy="35" r="5" fill="#F2B45C"/>
 </svg>

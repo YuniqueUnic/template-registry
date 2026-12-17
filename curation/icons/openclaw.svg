@@ -1,22 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#101012"/><svg x="12.800" y="14.416" width="38.400" height="35.167" viewBox="3.105 5.801 113.789 104.209" overflow="visible">
-  <defs>
-    <linearGradient id="lobster-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ff4d4d"/>
-      <stop offset="100%" stop-color="#991b1b"/>
-    </linearGradient>
-  </defs>
-  
-  <path d="M60 10 C30 10 15 35 15 55 C15 75 30 95 45 100 L45 110 L55 110 L55 100 C55 100 60 102 65 100 L65 110 L75 110 L75 100 C90 95 105 75 105 55 C105 35 90 10 60 10Z" fill="url(#lobster-gradient)"/>
-  
-  <path d="M20 45 C5 40 0 50 5 60 C10 70 20 65 25 55 C28 48 25 45 20 45Z" fill="url(#lobster-gradient)"/>
-  
-  <path d="M100 45 C115 40 120 50 115 60 C110 70 100 65 95 55 C92 48 95 45 100 45Z" fill="url(#lobster-gradient)"/>
-  
-  <path d="M45 15 Q35 5 30 8" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round"/>
-  <path d="M75 15 Q85 5 90 8" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round"/>
-  
-  <circle cx="45" cy="35" r="6" fill="#181A1F"/>
-  <circle cx="75" cy="35" r="6" fill="#181A1F"/>
-  <circle cx="46" cy="34" r="2.5" fill="#DDE2E9" opacity="0.82"/>
-  <circle cx="76" cy="34" r="2.5" fill="#DDE2E9" opacity="0.82"/>
-</svg></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="OpenClaw">
+  <rect width="64" height="64" fill="#E5484D"/>
+  <path d="M44.6 17.2C41.2 14.3 36.8 12.5 32 12.5C21.2 12.5 12.5 21.2 12.5 32C12.5 42.8 21.2 51.5 32 51.5C42.8 51.5 51.5 42.8 51.5 32C51.5 31.1 51.4 30.2 51.3 29.4C51 27.6 49 26.8 47.5 27.9C43 31.3 38.2 33.4 33.4 33.8C30.2 34 28.4 30.4 30.4 27.8C33.8 23.5 38.8 20.5 44.3 19.1C45.4 18.8 45.5 17.9 44.6 17.2Z" fill="#FFFFFF"/>
+</svg>
