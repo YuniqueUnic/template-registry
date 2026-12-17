@@ -1,5 +1,14 @@
 {
   "icons": {
-    "browser-use": "icons/browser-use.png"
+    "agno-agent": "icons/agno-agent.svg",
+    "browser-use": "icons/browser-use.svg",
+    "caldrop": "icons/caldrop.svg",
+    "cloudflare-agent": "icons/cloudflare-agent.svg",
+    "eve-agent": "icons/eve-agent.svg",
+    "faraway": "icons/faraway.svg",
+    "nanobot": "icons/nanobot.svg",
+    "nanoclaw": "icons/nanoclaw.svg",
+    "openclaw": "icons/openclaw.svg",
+    "voice-memo-agent": "icons/voice-memo-agent.svg"
   }
 }

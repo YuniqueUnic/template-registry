@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="CalDrop">
+  <rect width="64" height="64" fill="#101010"/>
+  <path d="M17.8 24.5C17.8 22.4 19.4 20.8 21.5 20.8H42.5C44.6 20.8 46.2 22.4 46.2 24.5V28H17.8V24.5Z" fill="#FF2244"/>
+  <rect x="16" y="19" width="32" height="29" rx="5" stroke="#FFFFFF" stroke-width="3.6"/>
+  <path d="M24 15V21M40 15V21" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M32 32V42.5M27.2 38L32 42.8L36.8 38" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

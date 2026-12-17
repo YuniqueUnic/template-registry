@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="Agno Agent">
+  <rect width="64" height="64" fill="#101010"/>
+  <path d="M22.5 16.5H37.5L50 47.5H43.5L34 22H22.5V16.5Z" fill="#FFFFFF"/>
+  <rect x="14" y="42" width="15.5" height="5.5" fill="#FF4017"/>
+</svg>

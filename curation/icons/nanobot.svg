@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="nanobot">
+  <rect width="64" height="64" fill="#101010"/>
+  <path d="M32 21.5L24.5 21.5L18.2 16.2C17.4 15.5 16.2 16.1 16.2 17.1L15 35.5C15 37 15.6 38.4 16.7 39.4L24.5 46.8C25.4 47.6 26.5 48 27.7 48H32V21.5Z" fill="#FFAB2A"/>
+  <path d="M32 21.5L39.5 21.5L45.8 16.2C46.6 15.5 47.8 16.1 47.8 17.1L49 35.5C49 37 48.4 38.4 47.3 39.4L39.5 46.8C38.6 47.6 37.5 48 36.3 48H32V21.5Z" fill="#E78017"/>
+  <rect x="21.5" y="30" width="4.4" height="7" rx="2.2" fill="#101010"/>
+  <rect x="38.1" y="30" width="4.4" height="7" rx="2.2" fill="#101010"/>
+  <polygon points="29,39.8 35,39.8 32,43.2" fill="#101010"/>
+</svg>
