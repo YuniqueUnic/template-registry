@@ -1,10 +1,12 @@
 {
   "name": "template-registry-check",
   "private": true,
-  "description": "Checks the files a pull request adds or changes under templates/.",
+  "description": "Checks template submissions and Photon catalog curation.",
   "type": "module",
   "dependencies": {
     "@photon-ai/template": "0.5.0",
-    "jsonc-parser": "3.3.1"
+    "ajv": "8.20.0",
+    "jsonc-parser": "3.3.1",
+    "saxes": "6.0.0"
   }
 }
