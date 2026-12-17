@@ -7,11 +7,6 @@
     "name": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
   },
   "properties": {
-    "order": {
-      "type": "array",
-      "items": { "$ref": "#/$defs/name" },
-      "uniqueItems": true
-    },
     "icons": {
       "type": "object",
       "propertyNames": { "$ref": "#/$defs/name" },
