@@ -13,7 +13,6 @@ Listing a template here keeps you in full control of your repository:
 - [Quick start](#quick-start)
 - [Example templates](#example-templates)
 - [How listing and deploys work](#how-listing-and-deploys-work)
-- [Photon curation](#photon-curation)
 - [Submission checklist](#submission-checklist)
 - [Maintaining a listed template](#maintaining-a-listed-template)
 - [Manifest reference](#manifest-reference)
@@ -93,13 +92,6 @@ flowchart LR
   - **Vercel** (*webhook* delivery): Vercel clones the mirror into the user's GitHub account and creates a project with Photon's integration. Photon writes your bindings, defaults, and generated secrets, prompts the user for any remaining variables before Vercel builds, and verifies the deployment by sending signed `webhook.ping` requests (`2xx` within 5 seconds, no redirects, up to 10 minutes).
   - **Railway** (*webhook* or *stream* delivery): Photon collects your variables, builds from your `Dockerfile` or runs your digest-pinned container image in the user's Railway workspace, and injects your bindings and variables. Webhook agents receive an automatic `*.up.railway.app` domain and are verified with `webhook.ping` (listen on `0.0.0.0` and `PORT`); stream agents are online once they connect with `photon.project.secret` within 10 minutes.
   - **Run it yourself** (*always offered*): Photon gives the user's coding agent setup instructions pointing to the mirror, your `selfRun.guide` (or `README.md`), your `selfRun.envFile`, any non-secret variables entered, and [Photon CLI](https://photon.codes/docs/beta/cli/installation) commands to create keys and webhooks locally.
-
-## Photon curation
-
-Photon manages the **New project** catalog in [`curation/catalog.json`](./curation/catalog.json). Template authors don't need to edit this file.
-
-- **Order.** Templates in `order` appear first, in the listed order. The rest sort by display title, ignoring case, with the template name breaking ties. An empty or omitted list sorts the whole catalog alphabetically.
-- **Icons.** An entry in `icons` points to a square PNG or SVG under [`curation/icons/`](./curation/icons/) up to 64 KiB. The catalog uses that icon first, then the template's `photon.jsonc` icon if available. Otherwise it shows no icon. Curation leaves the template repository and its icon unchanged.
 
 ## Submission checklist
 
