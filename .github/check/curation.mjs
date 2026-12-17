@@ -69,8 +69,8 @@ export const checkCuration = async ({ repository, head, changes }) => {
   if (!validCatalog(catalog)) {
     throw new Error(ajv.errorsText(validCatalog.errors, { dataVar: "catalog" }));
   }
-  const { order = [], icons = {} } = catalog;
-  for (const name of new Set([...order, ...Object.keys(icons)])) {
+  const { icons = {} } = catalog;
+  for (const name of Object.keys(icons)) {
     file(`templates/${name}.json`);
   }
 
