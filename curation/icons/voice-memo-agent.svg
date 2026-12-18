@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Voice Memo Agent"><rect width="512" height="512" fill="#000"/><path fill="#fff" fill-rule="evenodd" d="M145.207 192.696A8.212 8.212 0 0 1 153.174 186.476L185.516 186.476A8.212 8.212 0 0 1 193.483 196.679L162.827 319.304A8.212 8.212 0 0 1 154.86 325.524L122.518 325.524A8.212 8.212 0 0 1 114.551 315.321ZM261.141 167.745A8.212 8.212 0 0 1 269.108 161.525L301.45 161.525A8.212 8.212 0 0 1 309.417 171.728L266.285 344.255A8.212 8.212 0 0 1 258.319 350.475L225.976 350.475A8.212 8.212 0 0 1 218.01 340.272ZM349.173 221.523A8.212 8.212 0 0 1 357.14 215.303L389.482 215.303A8.212 8.212 0 0 1 397.449 225.507L381.207 290.477A8.212 8.212 0 0 1 373.24 296.697L340.898 296.697A8.212 8.212 0 0 1 332.931 286.493Z"/></svg>
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="32" height="32" rx="8" fill="#5CD6C7"/>
+<ellipse cx="8.5" cy="21.25" rx="3.5" ry="5" fill="white" fill-opacity="0.7" style="mix-blend-mode:soft-light"/>
+<ellipse cx="13.5" cy="17.25" rx="6.5" ry="6" fill="white" fill-opacity="0.7" style="mix-blend-mode:soft-light"/>
+<ellipse cx="19" cy="12.75" rx="9" ry="8.5" fill="white" fill-opacity="0.8" style="mix-blend-mode:overlay"/>
+</svg>
