@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="#101010"/><g transform="translate(5.469 4.215) scale(0.86894)">
-  
-  <path d="M47 22C49.8 25.6 48.4 31.4 43.5 33C40.5 33.9 36.8 33.6 33.2 32.8C29 31.8 25.8 33.8 25.6 37.2C25.4 40.4 28 42.6 32 42.6C34.8 42.6 37.2 41.8 39.4 40.6L44.6 38.2C46.6 37.3 48.6 39.2 47.6 41.2L46 44L48.4 46.4C50 47.9 48.8 50.5 46.6 50.2L39.5 48.8C36.4 50.5 33 51.2 29 50.6C19.6 49.2 13.2 41.5 13.2 32C13.2 20.8 21.8 13.5 33 13.5C39.2 13.5 44.2 17.2 47 22Z" fill="#1FA8B3"/>
-  <rect x="11.1" y="25.7" width="10.1" height="4.0" rx="2.0" transform="rotate(196 16.2 27.7)" fill="#101010"/>
-  <rect x="15.1" y="41.6" width="10.1" height="4.0" rx="2.0" transform="rotate(136 20.2 43.6)" fill="#101010"/>
-  <circle cx="38.8" cy="23" r="2.75" fill="#132238"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="NanoClaw">
+  <rect width="64" height="64" fill="#EAF7F8"/>
+  <g transform="rotate(-45 31 33)">
+    <path d="M13.2 30.75A18 18 0 0 1 43.7 20.3A4 4 0 0 1 38.1 25.9A10 10 0 0 0 21.3 30.75H13.2Z" fill="#1AA6B1"/>
+    <path d="M13.2 35.25A18 18 0 0 0 43.7 45.7A4 4 0 0 0 38.1 40.1A10 10 0 0 1 21.3 35.25H13.2Z" fill="#1AA6B1"/>
+  </g>
+  <circle cx="42.5" cy="21.5" r="5.5" fill="#0E5E68"/>
+</svg>

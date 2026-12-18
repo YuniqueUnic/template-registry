@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="#101010"/><g transform="translate(3.764 3.667) scale(0.88260)">
-  
-  <rect x="12" y="18" width="40" height="28" rx="4" fill="#5F8A6D"/>
-  <path d="M12 22L32 34.5L52 22V27L32 39.5L12 27V22Z" fill="#101010"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="Faraway">
+  <rect width="64" height="64" fill="#5F8A6D"/>
+  <rect x="12" y="18" width="40" height="28" rx="4" fill="#F4E6CC"/>
+  <path d="M12 22L32 34.5L52 22V27L32 39.5L12 27V22Z" fill="#5F8A6D"/>
   <circle cx="32" cy="35" r="5" fill="#F2B45C"/>
-</g></svg>
+</svg>
